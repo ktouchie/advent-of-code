@@ -28,27 +28,14 @@ def part2(data: str) -> int | str:
 '''
 
 TEST_TEMPLATE = '''\
-"""Tests for Advent of Code {year}, day {day}."""
+"""Unit tests for Advent of Code {year}, day {day}."""
 
-import pytest
-
-from aoc.cli import load_solver
-from aoc.paths import read_example
-
-# The answers the puzzle text gives for the example. Fill each one in when you
-# know it; until then that part's test is skipped.
-EXAMPLE_ANSWERS: dict[int, int | str | None] = {{1: None, 2: None}}
+from aoc.y{year}.day{day:02d} import parse
 
 
-@pytest.mark.parametrize("part", [1, 2])
-def test_example(part: int) -> None:
-    expected = EXAMPLE_ANSWERS[part]
-    if expected is None:
-        pytest.skip("example answer not filled in yet")
-    solve = load_solver({year}, {day}, part)
-    try:
-        answer = solve(read_example({year}, {day}, part))
-    except NotImplementedError:
-        pytest.skip("not solved yet")
-    assert answer == expected
+class TestDay{day:02d}:
+    # Add a test for each helper function you write.
+
+    def test_parse(self) -> None:
+        assert parse("a\\nb\\n") == ["a", "b"]
 '''

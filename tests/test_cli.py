@@ -30,7 +30,8 @@ def test_new_day_sets_up_a_new_year(repo: Path) -> None:
     assert "Advent of Code 2030, day 3" in solution.read_text()
     assert (repo / "tests/y2030/__init__.py").exists()
     assert (
-        "load_solver(2030, 3, part)" in (repo / "tests/y2030/test_day03.py").read_text()
+        "from aoc.y2030.day03 import parse"
+        in (repo / "tests/y2030/test_day03.py").read_text()
     )
 
 

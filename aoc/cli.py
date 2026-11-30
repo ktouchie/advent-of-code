@@ -56,18 +56,20 @@ def new_day(year: int, day: int) -> None:
 
     package = paths.solution_dir(year)
     solution = package / f"day{day:02d}.py"
-    if solution.exists() or list(package.glob(f"day{day:02d}_part*.py")):
+    split_parts = list(package.glob(f"day{day:02d}_part*.py"))
+    if solution.exists() or split_parts:
         print(f"Exists:  {relative(solution)}")
     else:
         solution.write_text(SOLUTION_TEMPLATE.format(year=year, day=day))
         print(f"Created: {relative(solution)}")
 
+    # The test template imports from dayDD.py, so skip it for split days.
     test = paths.test_dir(year) / f"test_day{day:02d}.py"
     if test.exists():
         print(f"Exists:  {relative(test)}")
-    else:
+    elif not split_parts:
         test.write_text(TEST_TEMPLATE.format(year=year, day=day))
-        print(f"Created: {relative(test)}  <- add the example answers here")
+        print(f"Created: {relative(test)}  <- unit tests for your helpers")
 
     example = paths.example_path(year, day)
     if example.exists():

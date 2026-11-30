@@ -31,10 +31,8 @@ can rerun it to fill in whatever is missing. A new year needs no extra setup:
 Then:
 
 1. Paste the example from the puzzle text into `examples/2025/05.txt`.
-2. Put the example's answer from the puzzle text into `EXAMPLE_ANSWERS` in
-   `tests/y2025/test_day05.py`.
-3. Fill in `aoc/y2025/day05.py` (see below).
-4. Run it:
+2. Fill in `aoc/y2025/day05.py` (see below).
+3. Run it:
 
 ```bash
 poetry run aoc run 5 -t        # both parts on the example
@@ -78,11 +76,8 @@ def part1(data: str) -> int | str:
 
 ### Tests
 
-Each day's test runs your solution on the example and compares it with the
-answers in `EXAMPLE_ANSWERS`. A part is skipped while its answer is `None` or
-while it still raises `NotImplementedError`, so unfinished days never block a
-commit. Once filled in, `poetry run pytest` warns you if a later change (to
-`aoc/utils.py`, say) breaks an old day.
+`tests/y2025/test_day05.py` holds unit tests for the day's helper functions. It
+starts with one test for `parse`; add a test for each helper you write.
 
 ## Layout
 
@@ -96,7 +91,7 @@ aoc/
 └── y2025/
 examples/<year>/     # example inputs from the puzzle text (committed)
 inputs/<year>/       # real inputs (gitignored: AoC asks not to share them)
-tests/y<year>/       # test_dayDD.py: example answers for each day
+tests/y<year>/       # test_dayDD.py: unit tests for each day
 ```
 
 A day can be one `dayDD.py` with `part1` and `part2`, or split into
