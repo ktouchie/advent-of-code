@@ -799,5 +799,5 @@ python-discovery = ">=1.6"
 
 [metadata]
 lock-version = "2.1"
-python-versions = "^3.13"
-content-hash = "f92ff1484d21a15f06d9e225fcac12e06ddd22f0a4f697c8eef60a61ae8a626a"
+python-versions = ">=3.13,<4.0"
+content-hash = "55e3d4018c702bfe09677e4de652f9ecaf33fe4761a8acbcc979114df2a9e020"

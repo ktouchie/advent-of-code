@@ -1,17 +1,17 @@
-[tool.poetry]
+[project]
 name = "advent-of-code"
 version = "0.1.0"
 description = "Advent of Code solutions"
-authors = ["Karin Touchie <ktouchie@gmail.com>"]
+authors = [{ name = "Karin Touchie", email = "ktouchie@gmail.com" }]
 readme = "README.md"
-packages = [{ include = "aoc" }]
+requires-python = ">=3.13,<4.0"
+dependencies = ["pandas (>=2.2.3,<3.0.0)"]
 
-[tool.poetry.scripts]
+[project.scripts]
 aoc = "aoc.cli:main"
 
-[tool.poetry.dependencies]
-python = "^3.13"
-pandas = "^2.2.3"
+[tool.poetry]
+packages = [{ include = "aoc" }]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.3"
@@ -45,5 +45,5 @@ target-version = ["py313"]
 profile = "black"
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
