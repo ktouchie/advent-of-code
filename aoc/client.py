@@ -45,8 +45,13 @@ def session_token() -> str | None:
 
 def download_input(year: int, day: int) -> str:
     """Fetch the input, save it under inputs/ and return it."""
-    if now() < unlock_time(year, day):
-        raise InputError(f"{year} day {day} isn't unlocked yet.")
+    unlock = unlock_time(year, day)
+    if now() < unlock:
+        local = unlock.astimezone()  # this computer's time zone
+        raise InputError(
+            f"{year} day {day} isn't unlocked yet. It unlocks "
+            f"{local:%d %B at %H:%M} ({local.tzname()})."
+        )
     token = session_token()
     if token is None:
         raise InputError(
@@ -62,7 +67,12 @@ def download_input(year: int, day: int) -> str:
         with urllib.request.urlopen(request, timeout=30) as response:
             data: str = response.read().decode()
     except urllib.error.HTTPError as error:
-        hint = " Your AOC_SESSION may have expired." if error.code in (400, 401) else ""
+        hints = {
+            400: " Your AOC_SESSION may have expired.",
+            401: " Your AOC_SESSION may have expired.",
+            404: " That day doesn't exist (since 2025 the event has 12 days).",
+        }
+        hint = hints.get(error.code, "")
         raise InputError(f"Download failed: HTTP {error.code}.{hint}") from error
     path = input_path(year, day)
     path.parent.mkdir(parents=True, exist_ok=True)
