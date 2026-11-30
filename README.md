@@ -22,16 +22,18 @@ poetry run aoc new            # set up today's puzzle (in December)
 poetry run aoc new 5 -y 2025  # or a specific day and year
 ```
 
-This creates `aoc/y2025/day05.py` from the template, an empty
-`examples/2025/05.txt` for the example input, and downloads your real input to
-`inputs/2025/05.txt`. It never overwrites anything. A new year needs no extra
+This creates `aoc/y2025/day05.py` and `tests/y2025/test_day05.py` from the
+templates, an empty `examples/2025/05.txt` for the example input, and downloads
+your real input to `inputs/2025/05.txt`. It never overwrites anything. A new year needs no extra
 setup: `aoc new` creates its folder too.
 
 Then:
 
 1. Paste the example from the puzzle text into `examples/2025/05.txt`.
-2. Fill in `aoc/y2025/day05.py` (see below).
-3. Run it:
+2. Put the example's answer from the puzzle text into `EXAMPLE_ANSWERS` in
+   `tests/y2025/test_day05.py`.
+3. Fill in `aoc/y2025/day05.py` (see below).
+4. Run it:
 
 ```bash
 poetry run aoc run 5 -t        # both parts on the example
@@ -73,6 +75,14 @@ def part1(data: str) -> int | str:
 - Until then, `aoc run` shows `not solved yet (N lines read)`, which also
   confirms the input was read.
 
+### Tests
+
+Each day's test runs your solution on the example and compares it with the
+answers in `EXAMPLE_ANSWERS`. A part is skipped while its answer is `None` or
+while it still raises `NotImplementedError`, so unfinished days never block a
+commit. Once filled in, `poetry run pytest` warns you if a later change (to
+`aoc/utils.py`, say) breaks an old day.
+
 ## Layout
 
 ```
@@ -85,7 +95,7 @@ aoc/
 └── y2025/
 examples/<year>/     # example inputs from the puzzle text (committed)
 inputs/<year>/       # real inputs (gitignored: AoC asks not to share them)
-tests/
+tests/<year>/        # test_dayDD.py: example answers for each day
 ```
 
 A day can be one `dayDD.py` with `part1` and `part2`, or split into

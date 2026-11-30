@@ -18,7 +18,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from aoc import client, paths
-from aoc.template import SOLUTION_TEMPLATE
+from aoc.template import SOLUTION_TEMPLATE, TEST_TEMPLATE
 
 Solver = Callable[[str], object]
 
@@ -44,22 +44,30 @@ def relative(path: Path) -> str:
 
 
 def new_day(year: int, day: int) -> None:
-    """Create the solution file, example file and input for a day.
+    """Create the solution, test, example and input files for a day.
 
     Never overwrites anything, so it's safe to run again.
     """
-    package = paths.solution_dir(year)
-    if not package.exists():
-        package.mkdir(parents=True)
-        (package / "__init__.py").write_text(f'"""Advent of Code {year}."""\n')
-        print(f"New year! Created {relative(package)}/")
+    for package in (paths.solution_dir(year), paths.test_dir(year)):
+        if not package.exists():
+            package.mkdir(parents=True)
+            (package / "__init__.py").write_text(f'"""Advent of Code {year}."""\n')
+            print(f"New year! Created {relative(package)}/")
 
+    package = paths.solution_dir(year)
     solution = package / f"day{day:02d}.py"
     if solution.exists() or list(package.glob(f"day{day:02d}_part*.py")):
         print(f"Exists:  {relative(solution)}")
     else:
         solution.write_text(SOLUTION_TEMPLATE.format(year=year, day=day))
         print(f"Created: {relative(solution)}")
+
+    test = paths.test_dir(year) / f"test_day{day:02d}.py"
+    if test.exists():
+        print(f"Exists:  {relative(test)}")
+    else:
+        test.write_text(TEST_TEMPLATE.format(year=year, day=day))
+        print(f"Created: {relative(test)}  <- add the example answers here")
 
     example = paths.example_path(year, day)
     if example.exists():

@@ -6,10 +6,15 @@ ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "aoc"
 INPUTS = ROOT / "inputs"  # real puzzle inputs: gitignored, never commit these
 EXAMPLES = ROOT / "examples"  # example inputs copied from the puzzle text
+TESTS = ROOT / "tests"
 
 
 def solution_dir(year: int) -> Path:
     return PACKAGE / f"y{year}"
+
+
+def test_dir(year: int) -> Path:
+    return TESTS / f"y{year}"
 
 
 def input_path(year: int, day: int) -> Path:

@@ -13,6 +13,7 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(paths, "PACKAGE", tmp_path / "aoc")
     monkeypatch.setattr(paths, "EXAMPLES", tmp_path / "examples")
     monkeypatch.setattr(paths, "INPUTS", tmp_path / "inputs")
+    monkeypatch.setattr(paths, "TESTS", tmp_path / "tests")
 
     def no_download(year: int, day: int) -> str:
         raise client.InputError("downloads are off in tests")
@@ -27,6 +28,10 @@ def test_new_day_sets_up_a_new_year(repo: Path) -> None:
     assert (repo / "examples/2030/03.txt").read_text() == ""
     solution = repo / "aoc/y2030/day03.py"
     assert "Advent of Code 2030, day 3" in solution.read_text()
+    assert (repo / "tests/y2030/__init__.py").exists()
+    assert (
+        "load_solver(2030, 3, part)" in (repo / "tests/y2030/test_day03.py").read_text()
+    )
 
 
 def test_new_day_never_overwrites(repo: Path) -> None:
