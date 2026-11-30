@@ -1,32 +1,49 @@
-[tool.poetry]
+[project]
 name = "advent-of-code"
 version = "0.1.0"
-description = ""
-authors = ["Karin Touchie <ktouchie@gmail.com>"]
+description = "Advent of Code solutions"
+authors = [{ name = "Karin Touchie", email = "ktouchie@gmail.com" }]
 readme = "README.md"
-package-mode = false
+requires-python = ">=3.13,<4.0"
+dependencies = ["pandas (>=2.2.3,<3.0.0)"]
 
-[tool.poetry.dependencies]
-python = "^3.13"
-pandas = "^2.2.3"
-pandas-stubs = "^2.2.3.241126"
-flake8-bugbear = "^24.10.31"
+[project.scripts]
+aoc = "aoc.cli:main"
+
+[tool.poetry]
+packages = [{ include = "aoc" }]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.3"
+pytest-mock = "^3.14.0"
 black = "^24.10.0"
 flake8 = "^7.1.1"
+flake8-bugbear = "^24.10.31"
 isort = "^5.13.2"
 mypy = "^1.13.0"
-pytest-mock = "^3.14.0"
+pandas-stubs = "^2.2.3.241126"
+pre-commit = "^4.7.0"
 
 [tool.pytest.ini_options]
-log_cli = true
-log_cli_level = "INFO"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["aoc", "tests"]
+strict = true
+
+[[tool.mypy.overrides]]
+# Tests may skip annotations (pytest fixtures and parametrize make them noisy)
+module = "tests.*"
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+
+[tool.black]
+target-version = ["py313"]
 
 [tool.isort]
 profile = "black"
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

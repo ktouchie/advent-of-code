@@ -163,3 +163,7 @@ cython_debug/
 
 # macOS
 .DS_Store
+
+# Advent of Code: real puzzle inputs must not be published (examples/ is fine)
+inputs/
+**/input.txt
