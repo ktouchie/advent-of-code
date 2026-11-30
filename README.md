@@ -24,8 +24,9 @@ poetry run aoc new 5 -y 2025  # or a specific day and year
 
 This creates `aoc/y2025/day05.py` and `tests/y2025/test_day05.py` from the
 templates, an empty `examples/2025/05.txt` for the example input, and downloads
-your real input to `inputs/2025/05.txt`. It never overwrites anything. A new year needs no extra
-setup: `aoc new` creates its folder too.
+your real input to `inputs/2025/05.txt`. It never overwrites anything, so you
+can rerun it to fill in whatever is missing. A new year needs no extra setup:
+`aoc new` creates its folders too.
 
 Then:
 
@@ -89,13 +90,13 @@ commit. Once filled in, `poetry run pytest` warns you if a later change (to
 aoc/
 ├── cli.py           # the `aoc` command (new / run)
 ├── client.py        # downloads inputs
-├── template.py      # the file `aoc new` creates for each day
+├── template.py      # the solution and test files `aoc new` creates
 ├── utils.py         # shared helpers: lines, ints, grid, DIRS4, UnionFind...
 ├── y2024/           # dayDD.py, or dayDD_part1.py + dayDD_part2.py
 └── y2025/
 examples/<year>/     # example inputs from the puzzle text (committed)
 inputs/<year>/       # real inputs (gitignored: AoC asks not to share them)
-tests/<year>/        # test_dayDD.py: example answers for each day
+tests/y<year>/       # test_dayDD.py: example answers for each day
 ```
 
 A day can be one `dayDD.py` with `part1` and `part2`, or split into
