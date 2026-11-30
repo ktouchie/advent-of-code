@@ -15,7 +15,7 @@ repos:
         types: [python]
       - id: mypy
         name: mypy
-        entry: poetry run mypy .
+        entry: poetry run mypy
         pass_filenames: false
         language: system
         types: [python]

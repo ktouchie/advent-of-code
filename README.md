@@ -1,138 +1,72 @@
 # Advent of Code
 
-This repository contains solutions for Advent of Code challenges, organized by year.
+My [Advent of Code](https://adventofcode.com) solutions in Python, with a small
+`aoc` command to set up and run each day.
 
-## Structure
-
-```
-advent-of-code/
-├── 2025/
-│   ├── day01/
-│   │   ├── solution.py      # Your solution code
-│   │   ├── input.txt        # Actual puzzle input
-│   │   └── test_input.txt   # Test/example input
-│   ├── day02/
-│   │   └── ...
-│   ├── run.py               # Script to run solutions
-│   └── setup.py             # Script to set up new days
-├── aoc_2024/
-│   └── ... (2024 solutions, pytest-based)
-└── README.md
-```
-
-## Quick Start
-
-### Setting Up a New Day
-
-From within a year directory (e.g., `2025/`), run:
+## Setup
 
 ```bash
-python setup.py <day>
+poetry install
+poetry run pre-commit install   # optional: lint and test before each commit
 ```
 
-Example:
-```bash
-cd 2025
-python setup.py 1  # Sets up day01 with template files
-```
+To download puzzle inputs automatically, copy `.env.example` to `.env` and
+paste your session cookie into it (log in on adventofcode.com, open the
+browser dev tools and copy the `session` cookie). Without it, paste inputs
+into `inputs/<year>/<day>.txt` by hand.
 
-This creates:
-- `day01/solution.py` - Template with `part1()` and `part2()` functions
-- `day01/input.txt` - Place for your actual puzzle input
-- `day01/test_input.txt` - Place for test/example input
-
-### Running Solutions
-
-From within a year directory, use the `run.py` script:
+## Daily workflow
 
 ```bash
-python run.py <day> [options]
+poetry run aoc new            # set up today's puzzle (in December)
+poetry run aoc new 5 -y 2025  # or a specific day and year
 ```
 
-**Options:**
-- `-p, --part <1|2>` - Which part to run (default: 1)
-- `-t, --test` - Use test input instead of actual input
-- `--time` - Show execution time
+This creates `aoc/y2025/day05.py` from the template, an empty
+`examples/2025/05.txt` for the example input, and downloads your real input to
+`inputs/2025/05.txt`. It never overwrites anything. A new year needs no extra
+setup: `aoc new` creates its folder too.
 
-**Examples:**
-```bash
-# Run day 1, part 1 with actual input
-python run.py 1
+Then:
 
-# Run day 1, part 2 with actual input
-python run.py 1 --part 2
-
-# Run day 1, part 1 with test input
-python run.py 1 --test
-
-# Run day 1, part 2 with test input (short flags)
-python run.py 1 -p 2 -t
-
-# Run with timing information
-python run.py 1 --time
-```
-
-## Workflow
-
-1. **Set up the day:**
-   ```bash
-   python setup.py 5
-   ```
-
-2. **Add your inputs:**
-   - Copy the test input from the problem into `day05/test_input.txt`
-   - Copy your actual input into `day05/input.txt`
-
-3. **Write your solution:**
-   - Edit `day05/solution.py`
-   - Implement `part1()` function first
-   - Test with: `python run.py 5 --test`
-
-4. **Test with actual input:**
-   ```bash
-   python run.py 5
-   ```
-
-5. **Continue to part 2:**
-   - Implement `part2()` function
-   - Test with: `python run.py 5 -p 2 -t`
-   - Run with actual input: `python run.py 5 -p 2`
-
-## Solution Template
-
-Each day's `solution.py` follows this structure:
-
-```python
-def part1(data: str) -> int | str:
-    """Solve part 1 of the puzzle."""
-    lines = data.strip().split('\n')
-    # Your solution here
-    return 0
-
-def part2(data: str) -> int | str:
-    """Solve part 2 of the puzzle."""
-    lines = data.strip().split('\n')
-    # Your solution here
-    return 0
-```
-
-Both functions receive the input as a string and return the answer (int or str).
-
-## Tips
-
-- Start with the test input to verify your logic
-- Use `--time` flag to optimize performance
-- Part 2 often builds on part 1, so structure your code to be reusable
-- Each day's solution is independent - import common utilities as needed
-
-## Adding New Years
-
-Create a new year directory and copy the `run.py` and `setup.py` scripts:
+1. Paste the example from the puzzle text into `examples/2025/05.txt`.
+2. Write `part1(data)` in `aoc/y2025/day05.py`. `data` is the input as a string.
+3. Run it:
 
 ```bash
-mkdir 2026
-cp 2025/run.py 2025/setup.py 2026/
-cd 2026
+poetry run aoc run 5 -t        # both parts on the example
+poetry run aoc run 5           # both parts on your real input
+poetry run aoc run 5 -p 2 -t   # only part 2, on the example
+poetry run aoc run 5 --time    # show how long each part takes
 ```
 
-Then update the year reference in the solution template within `setup.py`.
+The year defaults to the latest event, so `-y` is only needed for past years.
+If part 2 has a different example, save it as `examples/2025/05_part2.txt`.
+
+## Layout
+
+```
+aoc/
+├── cli.py           # the `aoc` command (new / run)
+├── client.py        # downloads inputs
+├── template.py      # the file `aoc new` creates for each day
+├── utils.py         # shared helpers: lines, ints, grid, DIRS4, UnionFind...
+├── y2024/           # dayDD.py, or dayDD_part1.py + dayDD_part2.py
+└── y2025/
+examples/<year>/     # example inputs from the puzzle text (committed)
+inputs/<year>/       # real inputs (gitignored: AoC asks not to share them)
+tests/
+```
+
+A day can be one `dayDD.py` with `part1` and `part2`, or split into
+`dayDD_part1.py` and `dayDD_part2.py`. Code shared between the two parts of a
+split day goes in `dayDD_common.py`.
+
+## Checks
+
+The pre-commit hooks run black, isort, flake8, mypy (strict) and pytest. To
+run them by hand:
+
+```bash
+poetry run black . && poetry run isort . && poetry run flake8 aoc tests && poetry run mypy && poetry run pytest
+```
