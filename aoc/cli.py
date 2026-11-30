@@ -139,17 +139,20 @@ def day_number(value: str) -> int:
     return day
 
 
+YEAR_HELP = "default: the latest event (this year in December, else last year)"
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="aoc", description="Advent of Code helper")
     commands = parser.add_subparsers(dest="command", required=True)
 
     new = commands.add_parser("new", help="set up a day (and a new year)")
     new.add_argument("day", type=day_number, nargs="?", help="default: today")
-    new.add_argument("-y", "--year", type=int, default=latest_year())
+    new.add_argument("-y", "--year", type=int, default=latest_year(), help=YEAR_HELP)
 
     run = commands.add_parser("run", help="run a day's solution")
-    run.add_argument("day", type=day_number)
-    run.add_argument("-y", "--year", type=int, default=latest_year())
+    run.add_argument("day", type=day_number, help="1-25")
+    run.add_argument("-y", "--year", type=int, default=latest_year(), help=YEAR_HELP)
     run.add_argument("-p", "--part", type=int, choices=[1, 2], help="default: both")
     run.add_argument("-t", "--test", action="store_true", help="use the example")
     run.add_argument("--time", action="store_true", help="show execution time")

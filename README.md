@@ -30,7 +30,7 @@ setup: `aoc new` creates its folder too.
 Then:
 
 1. Paste the example from the puzzle text into `examples/2025/05.txt`.
-2. Write `part1(data)` in `aoc/y2025/day05.py`. `data` is the input as a string.
+2. Fill in `aoc/y2025/day05.py` (see below).
 3. Run it:
 
 ```bash
@@ -40,8 +40,38 @@ poetry run aoc run 5 -p 2 -t   # only part 2, on the example
 poetry run aoc run 5 --time    # show how long each part takes
 ```
 
-The year defaults to the latest event, so `-y` is only needed for past years.
-If part 2 has a different example, save it as `examples/2025/05_part2.txt`.
+`-y` (`--year`) picks the year for both commands. It defaults to the latest
+event (this year in December, else last year), so you only need it for past
+years. If part 2 has a different example, save it as
+`examples/2025/05_part2.txt`. `poetry run aoc new -h` and
+`poetry run aoc run -h` list every option.
+
+### Writing a solution
+
+Each new day starts like this:
+
+```python
+from aoc.utils import lines
+
+
+def parse(data: str) -> list[str]:
+    return lines(data)
+
+
+def part1(data: str) -> int | str:
+    rows = parse(data)
+    # Replace the line below with your solution and return the answer.
+    raise NotImplementedError(f"({len(rows)} lines read)")
+```
+
+- `data` is the whole input file as a string.
+- Put the input reading both parts share in `parse`. Swap `lines` for another
+  helper from `aoc/utils.py` if it fits better, e.g. `grid(data)` for a grid of
+  characters, or `ints(line)` to pull the numbers out of a line.
+- Replace the `raise` line with your logic and `return` the answer. Add your
+  own helper functions below as needed.
+- Until then, `aoc run` shows `not solved yet (N lines read)`, which also
+  confirms the input was read.
 
 ## Layout
 
